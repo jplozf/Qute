@@ -1158,6 +1158,7 @@ QString MainWindow::languageToString(ProgrammingLanguage lang) {
     case ProgrammingLanguage::Html: return "HTML";
     case ProgrammingLanguage::Xml: return "XML";
     case ProgrammingLanguage::Bash: return "Bash";
+    case ProgrammingLanguage::Rust: return "Rust";
     }
     return "Plain Text";
 }
@@ -1181,6 +1182,7 @@ ProgrammingLanguage detectLanguage(const QString &fileName) {
     if (ext == "html" || ext == "htm") return ProgrammingLanguage::Html;
     if (ext == "xml") return ProgrammingLanguage::Xml;
     if (ext == "sh" || ext == "bash" || name.startsWith("env")) return ProgrammingLanguage::Bash;
+    if (ext == "rs") return ProgrammingLanguage::Rust;
 
     return ProgrammingLanguage::PlainText; // Default fallback
 }
@@ -1212,6 +1214,10 @@ void MainWindow::applySmartTabPolicy(CodeEditor *editor, ProgrammingLanguage lan
     case ProgrammingLanguage::Bash:
         editor->setInsertSpacesForTabs(false);
         editor->setTabWidth(4);
+        break;
+    case ProgrammingLanguage::Rust:
+        editor->setInsertSpacesForTabs(true);
+        editor->setTabWidth(4); // rustfmt : 4 espaces par défaut
         break;
     default:
         // Fall back to user's global preferences for C++, JS, Java, etc.

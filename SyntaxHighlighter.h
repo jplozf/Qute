@@ -25,7 +25,8 @@ enum class ProgrammingLanguage {
     Java,
     Html,
     Xml,
-    Bash
+    Bash,
+    Rust
 };
 
 class SyntaxHighlighter : public QSyntaxHighlighter {

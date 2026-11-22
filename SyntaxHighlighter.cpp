@@ -46,7 +46,7 @@ void SyntaxHighlighter::setupRules() {
     case ProgrammingLanguage::Go:
         keywordPatterns = {
             "\\bbreak\\b", "\\bcase\\b", "\\bchan\\b", "\\bconst\\b", "\\bcontinue\\b",
-            "\\bdefault\\b", "\\bdefer\\b", "\\belse\\b", "\\bfatal\\b", "\\bfallthrough\\b",
+            "\\bdefault\\b", "\\bdefer\\b", "\\belse\\b", "\\bfallthrough\\b",
             "\\bfor\\b", "\\bfunc\\b", "\\bgo\\b", "\\bgoto\\b", "\\bif\\b",
             "\\bimport\\b", "\\binterface\\b", "\\bmap\\b", "\\bpackage\\b", "\\brange\\b",
             "\\breturn\\b", "\\bselect\\b", "\\bstruct\\b", "\\bswitch\\b", "\\btype\\b",
@@ -62,12 +62,12 @@ void SyntaxHighlighter::setupRules() {
             "\\bif\\b", "\\bimport\\b", "\\bin\\b", "\\binstanceof\\b", "\\bnew\\b",
             "\\bnull\\b", "\\breturn\\b", "\\bsuper\\b", "\\bswitch\\b", "\\bthis\\b",
             "\\bthrow\\b", "\\btrue\\b", "\\btry\\b", "\\btypeof\\b", "\\bvar\\b",
-            "\\bvoid\\b", "\\bwhile\\b", "\\bwith\\b", "\\byield\\b", "\\blet\\b", "\\bconst\\b"
+            "\\bvoid\\b", "\\bwhile\\b", "\\bwith\\b", "\\byield\\b", "\\blet\\b"
         };
         break;
     case ProgrammingLanguage::Java:
         keywordPatterns = {
-            "\\babstract\\b", "\\bassert\\b", "\\bboolean\\b", "\\bbreak\\b", "\\byte\\b",
+            "\\babstract\\b", "\\bassert\\b", "\\bboolean\\b", "\\bbreak\\b", "\\bbyte\\b",
             "\\bcase\\b", "\\bcatch\\b", "\\bchar\\b", "\\bclass\\b", "\\bconst\\b",
             "\\bcontinue\\b", "\\bdefault\\b", "\\bdo\\b", "\\bdouble\\b", "\\belse\\b",
             "\\benum\\b", "\\bextends\\b", "\\bfinal\\b", "\\bfinally\\b", "\\bfloat\\b",
@@ -81,11 +81,28 @@ void SyntaxHighlighter::setupRules() {
         break;
     case ProgrammingLanguage::Bash:
         keywordPatterns = {
-            "\\bif\\b", "\\bthen\\b", "\\belse\\b", "\\bif\\b", "\\elif\\b",
+            "\\bif\\b", "\\bthen\\b", "\\belse\\b", "\\belif\\b",
             "\\bfi\\b", "\\bcase\\b", "\\besac\\b", "\\bfor\\b", "\\bselect\\b",
             "\\bwhile\\b", "\\buntil\\b", "\\bdo\\b", "\\bdone\\b", "\\bin\\b",
             "\\bfunction\\b", "\\btime\\b", "\\breturn\\b", "\\bexit\\b", "\\blocal\\b",
             "\\bdeclare\\b"
+        };
+        break;
+    case ProgrammingLanguage::Rust:
+        keywordPatterns = {
+            // Mots-clés
+            "\\bas\\b", "\\basync\\b", "\\bawait\\b", "\\bbreak\\b", "\\bconst\\b",
+            "\\bcontinue\\b", "\\bcrate\\b", "\\bdyn\\b", "\\belse\\b", "\\benum\\b",
+            "\\bextern\\b", "\\bfalse\\b", "\\bfn\\b", "\\bfor\\b", "\\bif\\b",
+            "\\bimpl\\b", "\\bin\\b", "\\blet\\b", "\\bloop\\b", "\\bmatch\\b",
+            "\\bmod\\b", "\\bmove\\b", "\\bmut\\b", "\\bpub\\b", "\\bref\\b",
+            "\\breturn\\b", "\\bself\\b", "\\bSelf\\b", "\\bstatic\\b", "\\bstruct\\b",
+            "\\bsuper\\b", "\\btrait\\b", "\\btrue\\b", "\\btype\\b", "\\bunsafe\\b",
+            "\\buse\\b", "\\bwhere\\b", "\\bwhile\\b",
+            // Types primitifs
+            "\\bi8\\b", "\\bi16\\b", "\\bi32\\b", "\\bi64\\b", "\\bi128\\b", "\\bisize\\b",
+            "\\bu8\\b", "\\bu16\\b", "\\bu32\\b", "\\bu64\\b", "\\bu128\\b", "\\busize\\b",
+            "\\bf32\\b", "\\bf64\\b", "\\bbool\\b", "\\bchar\\b", "\\bstr\\b"
         };
         break;
     case ProgrammingLanguage::Html:
@@ -117,6 +134,22 @@ void SyntaxHighlighter::setupRules() {
         rule.format = singleLineCommentFormat;
         highlightingRules.append(rule);
     } else {
+        if (m_lang == ProgrammingLanguage::Rust) {
+            // Macros : println!, vec!, format!...
+            rule.pattern = QRegularExpression("\\b[A-Za-z_][A-Za-z0-9_]*(?=!)");
+            rule.format = functionFormat;
+            highlightingRules.append(rule);
+
+            // Attributs : #[derive(Debug)], #![allow(...)]
+            rule.pattern = QRegularExpression("#!?\\[[^\\]]*\\]");
+            rule.format = tagFormat;
+            highlightingRules.append(rule);
+
+            // Lifetimes : 'a, 'static (sans confondre avec les char comme 'a')
+            rule.pattern = QRegularExpression("'[A-Za-z_][A-Za-z0-9_]*(?!['A-Za-z0-9_])");
+            rule.format = tagFormat;
+            highlightingRules.append(rule);
+        }
         // Standard Line Comments
         if (m_lang == ProgrammingLanguage::Python) {
             rule.pattern = QRegularExpression("#[^\n]*");
