@@ -449,6 +449,7 @@ void MainWindow::setupMenus() {
     addLangAction(tr("Java"), ProgrammingLanguage::Java);
     addLangAction(tr("HTML"), ProgrammingLanguage::Html);
     addLangAction(tr("XML"), ProgrammingLanguage::Xml);
+    addLangAction(tr("Rust"), ProgrammingLanguage::Rust);
 
     // Tools Menu
     setupToolsMenu();
