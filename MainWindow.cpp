@@ -908,6 +908,7 @@ void MainWindow::openFileWithPath(const QString &fileName) {
     applySmartTabPolicy(editor, lang);
 
     // Check indentation mismatch
+    /*
     IndentInfo fileIndent = detectFileIndentation(content);
     if (fileIndent.detected) {
         bool targetSpaces = editor->insertSpacesForTabs();
@@ -931,6 +932,7 @@ void MainWindow::openFileWithPath(const QString &fileName) {
             }
         }
     }
+    */
 
     editor->setPlainText(content);
     editor->setProperty("filePath", fileName);
