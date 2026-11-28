@@ -2233,6 +2233,7 @@ void MainWindow::updateFunctionOutline() {
     QRegularExpression goRegex(R"(^func\s+(?:\([^)]+\)\s+)?([a-zA-Z_]\w*)\s*\()");
     QRegularExpression pyRegex(R"(^\s*(?:async\s+)?def\s+([a-zA-Z_]\w*)\s*\()");
     QRegularExpression jsRegex(R"(^\s*(?:async\s+)?(?:function\s+([a-zA-Z_]\w*)|([a-zA-Z_]\w*)\s*[:=]\s*(?:async\s+)?(?:\([^)]*\)|[a-zA-Z_]\w*)\s*=>|([a-zA-Z_]\w*)\s*\([^)]*\)\s*\{))");
+    QRegularExpression rustRegex(R"(^\s*(?:pub(?:\s*\([^)]*\))?\s+)?(?:default\s+)?(?:const\s+)?(?:async\s+)?(?:unsafe\s+)?(?:extern\s+(?:"[^"]*"\s+)?)?fn\s+([a-zA-Z_]\w*)\s*(?:<[^>]*>)?\s*\()");
 
     // Iterate through document blocks (physical lines) instead of split strings
     for (QTextBlock block = doc->begin(); block.isValid(); block = block.next()) {
@@ -2261,6 +2262,10 @@ void MainWindow::updateFunctionOutline() {
         }
         else if (lang == ProgrammingLanguage::Go) {
             QRegularExpressionMatch match = goRegex.match(line);
+            if (match.hasMatch()) funcName = match.captured(1);
+        }
+        else if (lang == ProgrammingLanguage::Rust) {
+            QRegularExpressionMatch match = rustRegex.match(line);
             if (match.hasMatch()) funcName = match.captured(1);
         }
         else { // C / C++
